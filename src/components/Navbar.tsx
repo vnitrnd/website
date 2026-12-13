@@ -1,11 +1,20 @@
 import {useEffect, useMemo, useState} from 'react';
 import {Link, useLocation, useNavigate} from 'react-router-dom';
-import {AnimatePresence, motion} from 'motion/react';
+import {AnimatePresence, motion, useScroll, useSpring} from 'motion/react';
 import {ArrowRight, ChevronDown, Menu, X} from 'lucide-react';
 import {projectService} from '../data/projectService';
 
+// Underline grows from the left on hover / keyboard focus.
+const NAV_LINK_CLASS =
+  'relative hover:text-[#1D1D1F] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-[#2563EB] after:origin-left after:scale-x-0 after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100';
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Reading-progress bar along the bottom edge of the header.
+  const {scrollYProgress} = useScroll();
+  const progress = useSpring(scrollYProgress, {stiffness: 140, damping: 28, restDelta: 0.001});
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(true);
 
   const location = useLocation();
@@ -17,6 +26,13 @@ export function Navbar() {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -50,7 +66,16 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FBFBFD]/90 backdrop-blur-md border-b border-black/[0.06]">
+    <header
+      className={`sticky top-0 z-40 w-full bg-[#FBFBFD]/90 backdrop-blur-md border-b border-black/[0.06] transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_8px_24px_-18px_rgba(0,0,0,0.3)]' : 'shadow-none'
+      }`}
+    >
+      <motion.div
+        aria-hidden="true"
+        style={{scaleX: progress}}
+        className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#2563EB] to-[#60A5FA]"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <Link
@@ -69,7 +94,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleSectionNavigation('top')}
-            className="hover:text-[#1D1D1F] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#1D1D1F]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+            className={NAV_LINK_CLASS}
           >
             Home
           </button>
@@ -77,7 +102,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleSectionNavigation('featured')}
-            className="hover:text-[#1D1D1F] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#1D1D1F]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+            className={NAV_LINK_CLASS}
           >
             Featured
           </button>
@@ -85,7 +110,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleSectionNavigation('about')}
-            className="hover:text-[#1D1D1F] transition-colors cursor-pointer whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#1D1D1F]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-sm"
+            className={NAV_LINK_CLASS}
           >
             About
           </button>
@@ -96,14 +121,14 @@ export function Navbar() {
           <Link
             to="/projects"
             onClick={() => setMobileOpen(false)}
-            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[40px] md:min-h-[36px] text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+            className={`group btn-shine inline-flex items-center gap-1.5 px-3.5 sm:px-4 min-h-[40px] md:min-h-[36px] text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
               isProjectsRoute
                 ? 'bg-[#2563EB] text-white'
                 : 'bg-[#1D1D1F] hover:bg-[#333336] text-white'
             }`}
           >
             <span>Explore Projects</span>
-            <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
+            <ArrowRight className="w-3.5 h-3.5 hidden sm:inline transition-transform duration-300 group-hover:translate-x-0.5" />
           </Link>
 
           <button

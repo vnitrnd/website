@@ -1,9 +1,9 @@
 import {Link} from 'react-router-dom';
-import {motion} from 'motion/react';
 import {ArrowRight} from 'lucide-react';
 import {ProjectRecord} from '../types/project';
 import {resolveProjectAsset} from '../utils/markdown';
 import {ProjectImage} from './ProjectImage';
+import {TiltCard} from './motion/TiltCard';
 
 interface ProjectCardProps {
   project: ProjectRecord;
@@ -14,13 +14,15 @@ export function ProjectCard({project, index = 0}: ProjectCardProps) {
   const heroSrc = resolveProjectAsset(project.heroImage, project.assetMap) ?? '';
   const heroAlt = project.heroAlt ?? project.title;
   return (
-    <motion.article
+    <TiltCard
+      // "position" lets cards glide to their new slot when filters change, without stretching.
+      layout="position"
       initial={{opacity: 0, y: 14}}
       whileInView={{opacity: 1, y: 0}}
       viewport={{once: true, margin: '-30px'}}
       transition={{duration: 0.35, delay: Math.min(index * 0.05, 0.2), ease: [0.16, 1, 0.3, 1]}}
       whileHover={{y: -3, transition: {duration: 0.18, ease: [0.16, 1, 0.3, 1]}}}
-      className="group bg-white rounded-2xl border border-black/[0.07] overflow-hidden flex flex-col transition-shadow duration-200 hover:shadow-[0_14px_32px_-20px_rgba(0,0,0,0.16)]"
+      className="bg-white rounded-2xl border border-black/[0.07] overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-[0_24px_48px_-26px_rgba(37,99,235,0.32)]"
     >
       <Link
         to={`/projects/${project.slug}`}
@@ -76,6 +78,6 @@ export function ProjectCard({project, index = 0}: ProjectCardProps) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </TiltCard>
   );
 }

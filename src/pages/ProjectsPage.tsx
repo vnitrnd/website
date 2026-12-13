@@ -6,6 +6,7 @@ import {projectService} from '../data/projectService';
 import {ProjectRecord} from '../types/project';
 import {ProjectCard} from '../components/ProjectCard';
 import {SeoHead} from '../components/SeoHead';
+import {UwbField} from '../components/motion/UwbField';
 
 type ShowcaseSectionFilter = 'all' | 'featured' | 'recent';
 type PlatformFilter = 'all' | 'mobile' | 'desktop' | 'backend' | 'hardware';
@@ -149,8 +150,15 @@ export function ProjectsPage() {
       />
 
       {/* Editorial Dark Header Banner */}
-      <section className="bg-[#06070A] text-white border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="relative overflow-hidden bg-[#06070A] text-white border-b border-white/[0.08]">
+        {/* Quiet version of the hero's UWB ranging field; sits behind the right half only. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden xl:block [mask-image:linear-gradient(to_right,transparent_38%,black_62%)]"
+        >
+          <UwbField variant="calm" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/"
