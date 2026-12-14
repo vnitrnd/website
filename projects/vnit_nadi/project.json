@@ -1,0 +1,94 @@
+{
+  "id": "vnit_nadi",
+  "slug": "vnit_nadi",
+  "title": "VNIT Nadi",
+  "tagline": "A wrist-worn device that records the radial pulse at the three Nadi Pariksha positions (Vata, Pitta and Kapha) and shows the waveforms live in a web app.",
+  "shortDescription": "Wrist-worn three-sensor pulse recorder for Nadi Pariksha, with a browser app to record, save and replay Vata, Pitta and Kapha waveforms.",
+  "published": true,
+  "featured": true,
+  "publishedAt": "2026-12-13",
+  "githubUrl": "https://github.com/vnitrnd/Patient_Monitor",
+  "githubLabel": "github.com/vnitrnd/Patient_Monitor",
+  "heroImage": "assets/cover.jpg",
+  "heroAlt": "Vata, Pitta and Kapha pulse waveforms traced from a real VNIT Nadi recording",
+  "technologies": [
+    "ESP32-C3 SuperMini",
+    "MPS20N0040D-S pressure sensors",
+    "HX710B 24-bit ADC",
+    "Custom PCB",
+    "Silicone casting",
+    "3D printing",
+    "Web Serial API",
+    "Web Bluetooth",
+    "Chart.js",
+    "HTML / JavaScript"
+  ],
+  "keyFeatures": [
+    {
+      "title": "Three pulse positions at once",
+      "description": "Three pressure sensors sit in a row along the radial artery, one each for the Vata, Pitta and Kapha positions, and are read at the same time."
+    },
+    {
+      "title": "Silicone funnels",
+      "description": "A silicone layer cast in a 3D-printed mould has three funnels that gather pressure from a wider patch of skin and channel it to each sensor nozzle."
+    },
+    {
+      "title": "Worn like a watch",
+      "description": "The electronics fit in a 3D-printed case on a standard watch strap, powered over USB-C."
+    },
+    {
+      "title": "Live waveforms in the browser",
+      "description": "The web app connects over USB serial or Bluetooth (BLE) and plots all three channels live. No software install is needed."
+    },
+    {
+      "title": "Record, save and replay",
+      "description": "Each recording is saved with the patient's details and symptoms as a JSON file, and can be replayed later at 0.1× to 5× speed."
+    },
+    {
+      "title": "Raw data for research",
+      "description": "The device sends unprocessed sensor values, so the saved files can be used for later signal processing and analysis."
+    }
+  ],
+  "architectureSummary": "The silicone funnels carry the pulse from the skin to three MPS20N0040D-S pressure sensors. Each sensor has its own HX710B 24-bit ADC, and an ESP32-C3 SuperMini reads all three and sends the raw values over USB serial or Bluetooth to the web app, which plots, records and saves them.",
+  "architectureDiagram": {
+    "src": "assets/architecture.svg",
+    "alt": "Block diagram: wrist pulse at Vata, Pitta and Kapha positions, silicone funnels, three pressure sensors, three HX710B ADCs, ESP32-C3 SuperMini, USB serial or BLE, web app with Record, JSON file and Replay",
+    "caption": "Signal path from the wrist to the web app."
+  },
+  "gallery": [
+    {
+      "src": "assets/worn-on-wrist.jpg",
+      "alt": "VNIT Nadi device worn on the wrist, connected by USB-C, with V, P and K markings on the case",
+      "caption": "The device worn on the wrist. Place it so the silicone funnels sit directly over the radial artery, on the thumb side of the wrist. The V, P and K marks on the case show the Vata, Pitta and Kapha sensor positions."
+    },
+    {
+      "src": "assets/pcb-both-sides.jpg",
+      "alt": "VNIT Nadi PCB: ESP32-C3 SuperMini side (top) and sensor side with three MPS20N0040D-S pressure sensors and HX710B ADCs (bottom)",
+      "caption": "Custom PCB, both sides: ESP32-C3 SuperMini with USB-C (top); three pressure sensors, one per pulse position, each with its own HX710B ADC (bottom)."
+    },
+    {
+      "src": "assets/parts-flat-lay.jpg",
+      "alt": "All VNIT Nadi parts laid out: both sides of the PCB, both sides of the silicone layer, and the 3D-printed case on its watch strap",
+      "caption": "All the parts: the PCB (both sides), the silicone layer (inner side and skin side with the three funnels), and the 3D-printed case on its strap."
+    },
+    {
+      "src": "assets/layers.svg",
+      "alt": "Exploded side view of the device layers: case, ESP32-C3, PCB with sensors, silicone funnels, wrist over the radial artery",
+      "caption": "How the layers fit together, from the case down to the wrist (schematic, not to scale)."
+    }
+  ],
+  "videos": [
+    {
+      "title": "How to record a pulse",
+      "description": "Step-by-step guide to recording Vata, Pitta and Kapha waveforms with the web app and saving them as a JSON file.",
+      "src": "assets/recording-tutorial.mp4"
+    }
+  ],
+  "downloads": [],
+  "documentationOrder": [
+    "01-project-overview.md",
+    "02-hardware.md",
+    "03-web-app-and-data.md",
+    "04-how-to-record.md"
+  ]
+}
