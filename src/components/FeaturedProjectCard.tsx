@@ -1,9 +1,9 @@
 import {Link} from 'react-router-dom';
-import {motion} from 'motion/react';
 import {ArrowRight} from 'lucide-react';
 import {ProjectRecord} from '../types/project';
 import {resolveProjectAsset} from '../utils/markdown';
 import {ProjectImage} from './ProjectImage';
+import {TiltCard} from './motion/TiltCard';
 
 interface FeaturedProjectCardProps {
   project: ProjectRecord;
@@ -22,13 +22,14 @@ export function FeaturedProjectCard({
 
   if (isLead) {
     return (
-      <motion.article
+      <TiltCard
+        tilt={1.5}
         initial={{opacity: 0, y: 18}}
         whileInView={{opacity: 1, y: 0}}
         viewport={{once: true, margin: '-40px'}}
         transition={{duration: 0.45, ease: [0.16, 1, 0.3, 1]}}
         whileHover={{y: -4, transition: {duration: 0.2, ease: [0.16, 1, 0.3, 1]}}}
-        className="group lg:col-span-2 bg-white rounded-2xl border border-black/[0.07] overflow-hidden shadow-[0_12px_40px_-24px_rgba(0,0,0,0.18)]"
+        className="lg:col-span-2 bg-white rounded-2xl border border-black/[0.07] overflow-hidden shadow-[0_12px_40px_-24px_rgba(0,0,0,0.18)] transition-shadow duration-300 hover:shadow-[0_28px_60px_-28px_rgba(37,99,235,0.35)]"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 aspect-[4/3] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-[#14161B]">
@@ -73,18 +74,18 @@ export function FeaturedProjectCard({
             </div>
           </div>
         </div>
-      </motion.article>
+      </TiltCard>
     );
   }
 
   return (
-    <motion.article
+    <TiltCard
       initial={{opacity: 0, y: 18}}
       whileInView={{opacity: 1, y: 0}}
       viewport={{once: true, margin: '-40px'}}
       transition={{duration: 0.45, delay: index * 0.06, ease: [0.16, 1, 0.3, 1]}}
       whileHover={{y: -4, transition: {duration: 0.2, ease: [0.16, 1, 0.3, 1]}}}
-      className="group bg-white rounded-2xl border border-black/[0.07] overflow-hidden shadow-[0_12px_36px_-24px_rgba(0,0,0,0.16)] flex flex-col"
+      className="bg-white rounded-2xl border border-black/[0.07] overflow-hidden shadow-[0_12px_36px_-24px_rgba(0,0,0,0.16)] flex flex-col transition-shadow duration-300 hover:shadow-[0_28px_60px_-28px_rgba(37,99,235,0.35)]"
     >
       <div className="aspect-[4/3] overflow-hidden bg-[#14161B]">
         <ProjectImage
@@ -126,6 +127,6 @@ export function FeaturedProjectCard({
           </Link>
         </div>
       </div>
-    </motion.article>
+    </TiltCard>
   );
 }
