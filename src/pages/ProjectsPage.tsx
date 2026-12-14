@@ -6,48 +6,11 @@ import {projectService} from '../data/projectService';
 import {ProjectRecord} from '../types/project';
 import {ProjectCard} from '../components/ProjectCard';
 import {SeoHead} from '../components/SeoHead';
+import {PLATFORM_OPTIONS, matchesPlatform} from '../utils/platform';
+import type {PlatformFilter} from '../utils/platform';
+import {UwbField} from '../components/motion/UwbField';
 
 type ShowcaseSectionFilter = 'all' | 'featured' | 'recent';
-type PlatformFilter = 'all' | 'mobile' | 'desktop' | 'backend' | 'hardware';
-
-const PLATFORM_OPTIONS: {id: PlatformFilter; label: string; keywords: string[]}[] = [
-  {id: 'all', label: 'All Platforms', keywords: []},
-  {
-    id: 'mobile',
-    label: 'Mobile / Android',
-    keywords: ['kotlin', 'jetpack compose', 'android', 'flutter', 'swift', 'ios'],
-  },
-  {
-    id: 'desktop',
-    label: 'Desktop / Host',
-    keywords: ['python', 'opencv', 'customtkinter', 'electron', 'qt', 'c++'],
-  },
-  {
-    id: 'backend',
-    label: 'Backend / Network',
-    keywords: ['node.js', 'express', 'websockets', 'webrtc', 'rest', 'typescript', 'fastapi'],
-  },
-  {
-    id: 'hardware',
-    label: 'Hardware / Embedded',
-    keywords: ['grbl', 'serial', 'embedded', 'arduino', 'stm32', 'esp32', 'pcb', 'fpga'],
-  },
-];
-
-function matchesPlatform(project: ProjectRecord, platform: PlatformFilter): boolean {
-  if (platform === 'all') return true;
-  const option = PLATFORM_OPTIONS.find((opt) => opt.id === platform);
-  if (!option) return true;
-  const techHaystack = [
-    ...project.technologies,
-    project.tagline,
-    project.shortDescription,
-  ]
-    .join(' ')
-    .toLowerCase();
-  return option.keywords.some((kw) => techHaystack.includes(kw));
-}
-
 export function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialSection = (searchParams.get('section') as ShowcaseSectionFilter) || 'all';
@@ -149,8 +112,15 @@ export function ProjectsPage() {
       />
 
       {/* Editorial Dark Header Banner */}
-      <section className="bg-[#06070A] text-white border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
+      <section className="relative overflow-hidden bg-[#06070A] text-white border-b border-white/[0.08]">
+        {/* Quiet version of the hero's UWB ranging field; sits behind the right half only. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden xl:block [mask-image:linear-gradient(to_right,transparent_38%,black_62%)]"
+        >
+          <UwbField variant="calm" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/"
